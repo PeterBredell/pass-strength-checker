@@ -1,5 +1,5 @@
 import re
-import random
+import secrets
 import string
 
 def check_password_strength(password):
@@ -27,7 +27,7 @@ def check_password_strength(password):
 
 def generate_strong_password():
     characters = string.ascii_letters + string.digits + string.punctuation
-    return ''.join(random.choice(characters) for _ in range(16))
+    return ''.join(secrets.choice(characters) for _ in range(16))
 
 password = input("Enter a password to check: ")
 print(check_password_strength(password))
